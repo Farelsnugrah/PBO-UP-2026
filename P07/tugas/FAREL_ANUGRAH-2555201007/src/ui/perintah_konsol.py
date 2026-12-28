@@ -1,3 +1,4 @@
+
 """Interpreter perintah konsol untuk laporan pegawai."""
 
 from src.model.penyusun_laporan import PenyusunLaporan
@@ -15,10 +16,11 @@ class PerintahKonsol:
         argumen: list[str],
     ) -> str:
         """Menjalankan operasi laporan berdasarkan argumen."""
+
         match argumen:
             case []:
                 hari = 22
-            case [nilai] if nilai.isdigit():
+            case [nilai, *_] if len(argumen) == 1 and nilai.isdigit():
                 hari = int(nilai)
             case _:
                 return f"Perintah tidak dikenal: {operasi}"
@@ -37,24 +39,31 @@ class PerintahKonsol:
 
     def jalankan(self, masukan: str) -> str:
         """Membaca dan menjalankan satu perintah."""
+
         bagian = masukan.strip().lower().split()
 
         match bagian:
             case []:
                 hasil = "Perintah tidak boleh kosong."
+
             case ["bantuan"] | ["?"]:
                 hasil = (
                     "Perintah: bantuan, rekap [hari], "
                     "tertinggi [hari], terendah [hari], total [hari]"
                 )
+
             case ["rekap", *argumen]:
                 hasil = self._jalankan_operasi("rekap", argumen)
+
             case ["tertinggi", *argumen]:
                 hasil = self._jalankan_operasi("tertinggi", argumen)
+
             case ["terendah", *argumen]:
                 hasil = self._jalankan_operasi("terendah", argumen)
+
             case ["total", *argumen]:
                 hasil = self._jalankan_operasi("total", argumen)
+
             case [perintah_pertama, *_]:
                 hasil = f"Perintah tidak dikenal: {perintah_pertama}"
 
